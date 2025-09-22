@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora's Technical Club — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">ATC</div>
+      <div>
+        <div><strong>Aurora's Technical Club</strong></div>
+        <div class="muted">Landing Page</div>
+      </div>
+    </div>
+    <nav style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" href="index.html">Register & Test</a>
+      <a class="btn primary" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" style="margin-top:1rem;">
+      <header class="card-header">
+        <h2>Welcome</h2>
+      </header>
+      <div class="card-body grid grid-2">
+        <div>
+          <h3 style="margin:.2rem 0 0 0;">A tiered technical club fostering innovation and learning</h3>
+          <p class="muted">Multi-tier access system with comprehensive psychometric testing, mentorship programs, resource allocation, and project showcases — designed to nurture technical talent from beginners to innovators.</p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem;">
+            <a class="btn primary" href="index.html">Register & Take Test</a>
+            <a class="btn" href="login.html">Login</a>
+          </div>
+        </div>
+        <div>
+          <ul class="list">
+            <li><div><strong>Session-based</strong><div class="muted">24-hour sessions per user</div></div></li>
+            <li><div><strong>Tiered Access</strong><div class="muted">Entry-Level / Intermediate / Advanced</div></div></li>
+            <li><div><strong>Mentorship</strong><div class="muted">Assign mentors, track messages</div></div></li>
+            <li><div><strong>Resources</strong><div class="muted">Udemy, Colab Pro, Copilot, IoT Kits</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h2>Quick Demo</h2></header>
+      <div class="card-body grid grid-3">
+        <div>
+          <div class="badge">Step 1</div>
+          <h3>Register & Test</h3>
+          <p class="muted">Open <code>index.html</code>, register as a student, complete the comprehensive psychometric test including maths, reasoning, and personality assessment. Tier and points assigned automatically.</p>
+        </div>
+        <div>
+          <div class="badge">Step 2</div>
+          <h3>Login</h3>
+          <p class="muted">Open <code>login.html</code> and login as Student or Admin to access the personalized dashboards.</p>
+        </div>
+        <div>
+          <div class="badge">Step 3</div>
+          <h3>Explore</h3>
+          <p class="muted">Student: RSVP seminars, submit projects, see bookings. Admin: award points, assign tiers, allocate resources, review submissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h2>Demo Accounts</h2></header>
+      <div class="card-body grid grid-3">
+        <div>
+          <h3>Students</h3>
+          <ul class="list">
+            <li><div><strong>Alex Chen</strong><div class="muted">alex.chen@university.edu / alex123 • Tier 1</div></div></li>
+            <li><div><strong>Sarah Johnson</strong><div class="muted">sarah.johnson@university.edu / sarah123 • Tier 2</div></div></li>
+            <li><div><strong>Mike Rodriguez</strong><div class="muted">mike.rodriguez@university.edu / mike123 • Tier 3</div></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Admin</h3>
+          <ul class="list">
+            <li><div><strong>Admin</strong><div class="muted">admin / admin123</div></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul class="list">
+            <li><div><strong>Home</strong><div class="muted"><code>home.html</code></div></div></li>
+            <li><div><strong>Register & Test</strong><div class="muted"><code>index.html</code></div></div></li>
+            <li><div><strong>Login</strong><div class="muted"><code>login.html</code></div></div></li>
+            <li><div><strong>Student Dashboard</strong><div class="muted"><code>dashboard.html</code></div></div></li>
+            <li><div><strong>Admin Dashboard</strong><div class="muted"><code>admin-dashboard.html</code></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h2>Highlights</h2></header>
+      <div class="card-body grid grid-3">
+        <div>
+          <h3>Merit & Progression</h3>
+          <p class="muted">Gamified points, badges, and tier unlocks with clear progress bars.</p>
+        </div>
+        <div>
+          <h3>Mentorship & Pods</h3>
+          <p class="muted">Mentor assignment and team formation for higher tiers.</p>
+        </div>
+        <div>
+          <h3>Resources & Labs</h3>
+          <p class="muted">Allocate subscriptions and approve lab bookings with QR confirmation.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="text-align:center; color:var(--muted); padding:2rem 0;">
+    <div>© Aurora's Technical Club</div>
+  </footer>
+
+</body>
+</html>

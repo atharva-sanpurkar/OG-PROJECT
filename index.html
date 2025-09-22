@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora's Technical Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">ATC</div>
+      <div>
+        <div><strong>Aurora's Technical Club</strong></div>
+        <div class="muted">Registration + Psychometric Test</div>
+      </div>
+    </div>
+    <nav>
+      <a class="btn" href="home.html">Home</a>
+      <a class="btn" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <header class="card-header"><h2>Register as New Student</h2></header>
+      <div class="card-body grid grid-2">
+        <label>
+          <span>Name</span>
+          <input id="regName" type="text" placeholder="Full Name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="regEmail" type="email" placeholder="you@university.edu" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="regPassword" type="password" placeholder="••••••••" />
+        </label>
+        <label>
+          <span>Branch</span>
+          <input id="regBranch" type="text" placeholder="Computer Science" />
+        </label>
+        <label>
+          <span>Year</span>
+          <select id="regYear">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </label>
+        <div style="align-self:end; display:flex; gap:.5rem;">
+          <button id="startTestBtn" class="btn primary">Register & Take Psychometric Test</button>
+          <a class="btn outline" href="login.html">Already have an account? Login</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="testSection" style="display:none;">
+      <header class="card-header"><h2>Psychometric Test</h2></header>
+      <div class="card-body">
+        <div class="muted" id="testProgressText">Question 1 / 10</div>
+        <div class="progress" style="margin:.5rem 0 1rem 0;"><div id="testProgressBar"></div></div>
+        <div id="questionText" style="margin:.5rem 0 1rem 0; font-weight:600;">Loading...</div>
+        <div class="grid">
+          <button class="btn" data-opt="A">A</button>
+          <button class="btn" data-opt="B">B</button>
+          <button class="btn" data-opt="C">C</button>
+          <button class="btn" data-opt="D">D</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="auth.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

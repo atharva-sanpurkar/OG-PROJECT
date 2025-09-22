@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Merit-Based Ecosystem</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div>
+        <div><strong>Admin Dashboard</strong></div>
+        <div class="muted">Merit-Based College Ecosystem</div>
+      </div>
+    </div>
+    <nav style="display:flex; gap:.5rem; align-items:center;">
+      <button id="logoutBtn" class="btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <header class="card-header"><h2>Analytics Overview</h2></header>
+      <div class="card-body grid grid-3">
+        <div class="kpi"><div>Total Students</div><div class="value" id="kpiStudents">0</div></div>
+        <div class="kpi"><div>Pending Submissions</div><div class="value" id="kpiSubmissionsPending">0</div></div>
+        <div class="kpi"><div>Scheduled Seminars</div><div class="value" id="kpiSeminars">0</div></div>
+      </div>
+    </section>
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header"><h2>Student Management</h2></header>
+        <ul id="studentList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header"><h2>Award Points & Badges</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Student</span>
+            <select id="awardStudent"></select>
+          </label>
+          <label>
+            <span>Points</span>
+            <input id="awardPoints" type="number" value="10" />
+          </label>
+          <label>
+            <span>Badge</span>
+            <input id="awardBadge" type="text" placeholder="e.g., Rapid Prototyper" />
+          </label>
+          <div style="align-self:end;">
+            <button id="awardBtn" class="btn success">Award</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header"><h2>Tier Assignment & Progression</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Student</span>
+            <select id="tierStudent"></select>
+          </label>
+          <label>
+            <span>New Tier</span>
+            <select id="tierLevel">
+              <option>Bronze</option>
+              <option>Silver</option>
+              <option>Gold</option>
+            </select>
+          </label>
+          <div style="align-self:end;">
+            <button id="applyTierBtn" class="btn primary">Apply</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <header class="card-header"><h2>Entry & Assessment System</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Psychometric Questions (CSV)</span>
+            <input type="file" id="psychometricUpload" accept=".csv" />
+          </label>
+          <label>
+            <span>Deadline</span>
+            <input type="date" id="psychometricDeadline" />
+          </label>
+          <div style="align-self:end; display:flex; gap:.5rem;">
+            <button id="schedulePsychometric" class="btn">Schedule Test</button>
+            <button id="viewAssessments" class="btn outline">View</button>
+          </div>
+        </div>
+        <ul id="assessmentList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header"><h2>Resource Management</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Student</span>
+            <select id="resStudent"></select>
+          </label>
+          <label>
+            <span>Resource</span>
+            <select id="resType">
+              <option>Udemy</option>
+              <option>GitHub Copilot</option>
+              <option>Colab Pro</option>
+              <option>IoT Kit</option>
+            </select>
+          </label>
+          <div style="align-self:end;">
+            <button id="allocateResBtn" class="btn">Allocate</button>
+          </div>
+        </div>
+        <ul id="allocationList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <header class="card-header"><h2>IoT Lab & Micro-Grants</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Booking (simulate)</span>
+            <input id="labBookingNote" type="text" placeholder="u1, 2025-10-10 10:00-12:00" />
+          </label>
+          <div style="align-self:end;"><button id="approveLabBtn" class="btn">Approve Booking</button></div>
+          <label>
+            <span>Micro-Grant Request (simulate)</span>
+            <input id="grantNote" type="text" placeholder="u2, purpose, amount" />
+          </label>
+          <div style="align-self:end;"><button id="approveGrantBtn" class="btn success">Approve Grant</button></div>
+        </div>
+        <ul id="labGrantList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header"><h2>Mentorship Oversight</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Mentor (name)</span>
+            <input id="mentorNameInput" type="text" placeholder="Mentor Name" />
+          </label>
+          <label>
+            <span>Mentoree</span>
+            <select id="mentoree"></select>
+          </label>
+          <div style="align-self:end;"><button id="assignMentorBtn" class="btn">Assign Mentorship</button></div>
+        </div>
+        <ul id="mentorshipList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <header class="card-header"><h2>Seminar Management</h2></header>
+        <div class="card-body grid grid-2">
+          <label>
+            <span>Title</span>
+            <input id="seminarTitle" type="text" placeholder="Workshop on XYZ" />
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="seminarDate" type="date" />
+          </label>
+          <label>
+            <span>Tier</span>
+            <select id="seminarTier">
+              <option>Bronze</option>
+              <option>Silver</option>
+              <option>Gold</option>
+            </select>
+          </label>
+          <div style="align-self:end;"><button id="createSeminarBtn" class="btn">Create</button></div>
+        </div>
+        <ul id="seminarList" class="list"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <header class="card-header"><h2>Reports & Notifications</h2></header>
+      <div class="card-body" style="display:flex; gap:.5rem; flex-wrap:wrap;">
+        <button id="downloadBtn" class="btn outline">Download JSON Report</button>
+        <button id="exportStudentsBtn" class="btn outline">Export Students CSV</button>
+        <button id="exportSubmissionsBtn" class="btn outline">Export Submissions CSV</button>
+        <button id="exportSeminarsBtn" class="btn outline">Export Seminars CSV</button>
+        <input id="notifyMsg" type="text" placeholder="Broadcast message" />
+        <button id="broadcastBtn" class="btn">Send Notification</button>
+      </div>
+      <ul id="notificationList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h2>Submissions Review</h2></header>
+      <div class="card-body" style="display:flex; gap:.5rem; flex-wrap:wrap;">
+        <input id="submissionSearch" type="text" placeholder="Search by student or note" />
+        <select id="submissionStatusFilter">
+          <option value="pending">Pending</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="all" selected>All</option>
+        </select>
+      </div>
+      <ul id="submissionReviewList" class="list"></ul>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="auth.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

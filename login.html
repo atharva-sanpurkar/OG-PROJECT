@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Merit-Based College Ecosystem</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div>
+        <div><strong>Merit-Based College Ecosystem</strong></div>
+        <div class="muted">Login</div>
+      </div>
+    </div>
+    <nav>
+      <a class="btn" href="home.html">Home</a>
+      <a class="btn" href="index.html">Register & Test</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="student">Student Login</button>
+      <button class="tab" data-tab="admin">Admin Login</button>
+    </div>
+
+    <section id="student" class="card">
+      <header class="card-header"><h2>Student Login</h2></header>
+      <div class="card-body grid grid-2">
+        <label>
+          <span>Email</span>
+          <input id="stEmail" type="email" placeholder="alex.chen@university.edu" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="stPassword" type="password" placeholder="••••••••" />
+        </label>
+        <div style="grid-column:1/-1;display:flex;gap:.5rem;align-items:center;">
+          <button id="stLoginBtn" class="btn primary">Login</button>
+          <div class="muted">Demo: alex.chen@university.edu / alex123</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="card" style="display:none;">
+      <header class="card-header"><h2>Admin Login</h2></header>
+      <div class="card-body grid grid-2">
+        <label>
+          <span>Username</span>
+          <input id="adUser" type="text" placeholder="admin" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="adPassword" type="password" placeholder="admin123" />
+        </label>
+        <div style="grid-column:1/-1;display:flex;gap:.5rem;align-items:center;">
+          <button id="adLoginBtn" class="btn primary">Login</button>
+          <div class="muted">Demo: admin / admin123</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="auth.js"></script>
+  <script>
+    const $ = (id)=>document.getElementById(id);
+    const toast=(m)=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)};
+    // Tabs
+    document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      document.querySelectorAll('main .card').forEach(c=>c.style.display='none');
+      document.getElementById(b.dataset.tab).style.display='block';
+    }));
+
+    // Student login
+    $('stLoginBtn').addEventListener('click',()=>{
+      const email=$('stEmail').value.trim();
+      const pwd=$('stPassword').value.trim();
+      try{ MBAuth.loginStudent(email,pwd); window.location.href='dashboard.html'; }
+      catch(e){ toast(e.message||'Login failed'); }
+    });
+    // Admin login
+    $('adLoginBtn').addEventListener('click',()=>{
+      const user=$('adUser').value.trim();
+      const pwd=$('adPassword').value.trim();
+      try{ MBAuth.loginAdmin(user,pwd); window.location.href='admin-dashboard.html'; }
+      catch(e){ toast(e.message||'Login failed'); }
+    });
+
+    // Auto-redirect if already logged in
+    const me = MBAuth.getCurrentUser();
+    if (me){ window.location.href = me.role==='admin' ? 'admin-dashboard.html' : 'dashboard.html'; }
+  </script>
+</body>
+</html>

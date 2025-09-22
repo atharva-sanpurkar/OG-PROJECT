@@ -1,0 +1,71 @@
+/* Basic styles for Merit-Based College Ecosystem prototype */
+:root{
+  --bg:#0b0d10;--card:#12161b;--elev:#1a2028;--text:#e6edf3;--muted:#98a2b3;--primary:#4f9cff;--success:#22c55e;--warning:#f59e0b;--danger:#ef4444;--border:#263241
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.header{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg, rgba(79,156,255,.08), transparent), var(--card);backdrop-filter: blur(6px)}
+.brand{display:flex;align-items:center;gap:.6rem}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),#7c3aed);font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25);animation: floatPulse 6s ease-in-out infinite}
+.card{border:1px solid var(--border);background:var(--card);border-radius:.8rem;margin:1rem 0}
+.card-header{padding:.9rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.card-body{padding:1rem}
+.grid{display:grid;gap:1rem}
+@media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+.btn{border:1px solid var(--border);background:var(--elev);color:var(--text);padding:.55rem .9rem;border-radius:.6rem;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(0,0,0,.28)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(180deg, color-mix(in srgb, var(--primary), #fff 10%), var(--primary));border-color:transparent}
+.btn.success{background:linear-gradient(180deg, color-mix(in srgb, var(--success), #fff 10%), var(--success));border-color:transparent}
+.btn.outline{background:transparent}
+input,select,textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--border);border-radius:.6rem;background:var(--elev);color:var(--text)}
+.list{list-style:none;margin:0;padding:.5rem;display:grid;gap:.5rem}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem;border:1px solid var(--border);background:var(--elev);border-radius:.6rem;opacity:0;transform:translateY(6px);animation:fadeInUp .4s ease forwards}
+.badge{display:inline-flex;gap:.3rem;align-items:center;padding:.25rem .5rem;border:1px solid var(--border);border-radius:999px;background:var(--elev)}
+.badge.tier{border-width:2px}
+.tier-1{--tier:#4f9cff}
+.tier-2{--tier:#7c3aed}
+.tier-3{--tier:#f59e0b}
+.tier-ring{box-shadow:0 0 0 2px var(--tier) inset}
+.tier-header{position:relative}
+.tier-header::after{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--tier);opacity:.8}
+.tabs{display:flex;gap:.4rem;margin-top:1rem}
+.tab{border:1px solid var(--border);background:var(--elev);padding:.4rem .7rem;border-radius:.6rem;cursor:pointer;transition:transform .16s ease, background .18s ease}
+.tab:hover{transform:translateY(-1px)}
+.tab.active{background:var(--primary);border-color:transparent;box-shadow:0 8px 26px rgba(79,156,255,.25)}
+.muted{color:var(--muted)}
+.progress{height:10px;background:var(--elev);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.progress > div{height:100%;background:linear-gradient(90deg, var(--primary), #7c3aed);width:0;transition:width .6s ease}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--elev);border:1px solid var(--border);padding:.7rem 1rem;border-radius:.6rem;transform:translateY(12px);opacity:0;animation:toastIn .25s ease forwards}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5)}
+.modal .panel{width:min(560px,92vw);background:var(--card);border:1px solid var(--border);border-radius:.8rem}
+.modal .panel .panel-header,.modal .panel .panel-footer{padding:.9rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal .panel .panel-footer{border-top:1px solid var(--border);border-bottom:none}
+.modal .panel .panel-body{padding:1rem}
+
+/* Quick actions */
+.quick-actions{display:flex;gap:.5rem;flex-wrap:wrap;padding: .7rem 1rem;border-top:1px dashed var(--border)}
+.quick-actions .btn{display:flex;align-items:center;gap:.35rem}
+
+/* Analytics cards */
+.kpi{display:flex;align-items:center;justify-content:space-between;padding:1rem;border:1px solid var(--border);background:var(--elev);border-radius:.6rem}
+.kpi .value{font-size:1.25rem;font-weight:700}
+
+/* Card float animation on mount */
+.card{box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .2s ease, box-shadow .2s ease, background .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.26)}
+.card:nth-child(1){animation-delay:.02s}
+.card:nth-child(2){animation-delay:.04s}
+.card:nth-child(3){animation-delay:.06s}
+.card:nth-child(4){animation-delay:.08s}
+
+/* Animations */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:translateY(0) } }
+@keyframes toastIn { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
+@keyframes floatPulse { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-2px) } }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *{animation:none!important; transition:none!important}
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - Aurora's Technical Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">ATC</div>
+      <div>
+        <div><strong>Student Dashboard</strong></div>
+        <div class="muted">Aurora's Technical Club</div>
+      </div>
+    </div>
+    <nav style="display:flex; gap:.5rem; align-items:center;">
+      <a class="btn" href="home.html">Home</a>
+      <span class="badge" id="sessionInfo">Session</span>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <header class="card-header">
+        <h2>Notifications & Alerts</h2>
+      </header>
+      <ul id="notifList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <header class="card-header tier-header">
+        <h2>My Profile</h2>
+      </header>
+      <div class="card-body grid grid-2">
+        <div>
+          <div><strong>Name:</strong> <span id="stName">-</span></div>
+          <div><strong>Email:</strong> <span id="stEmail">-</span></div>
+          <div><strong>Tier:</strong> <span class="badge tier tier-ring" id="stTier">-</span></div>
+          <div><strong>Points:</strong> <span id="stPoints">0</span></div>
+          <div><strong>Attendance Relaxation:</strong> <span id="stRelax">0%</span></div>
+        </div>
+        <div>
+          <div class="muted">Badges</div>
+          <div id="stBadges" class="list" style="display:flex;flex-wrap:wrap;gap:.4rem;padding:0;"></div>
+          <div class="muted" style="margin-top:.6rem;">Unlocked Tools</div>
+          <div id="stTools" class="list" style="display:flex;flex-wrap:wrap;gap:.4rem;padding:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-header tier-header">
+        <h2>Tier Benefits & Requirements</h2>
+      </header>
+      <div class="card-body">
+        <div id="tierBenefits">
+          <!-- Tier benefits will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-header tier-header">
+        <h2>Progress & Rewards</h2>
+      </header>
+      <div class="card-body grid grid-2">
+        <div>
+          <div class="muted" id="progressText">-</div>
+          <div class="progress" style="margin-top:.4rem;"><div id="progressBar"></div></div>
+          <canvas id="pointsChart" style="margin-top:1rem;max-width:520px;height:220px;background:var(--elev);border:1px solid var(--border);border-radius:.6rem"></canvas>
+        </div>
+        <div>
+          <div class="muted">Mentor</div>
+          <div><strong id="mentorName">-</strong> <span id="mentorContact" class="muted"></span></div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button id="rsvpNextBtn" class="btn"><span>🎫</span> RSVP next seminar</button>
+        <button id="quickSubmitBtn" class="btn"><span>📤</span> Submit project</button>
+        <button id="viewMentorBtn" class="btn"><span>👥</span> Contact mentor</button>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header"><h2>Tasks</h2></header>
+        <ul id="taskList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header"><h2>Resources</h2></header>
+        <ul id="resourceList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header tier-header"><h2>Guidance Board</h2></header>
+        <ul id="guidanceList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header tier-header"><h2>Seminars & Workshops</h2></header>
+        <ul id="seminarList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header tier-header"><h2>Pods</h2></header>
+        <ul id="podsList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header tier-header"><h2>Opportunities</h2></header>
+        <ul id="oppList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header tier-header"><h2>Bookings & Approvals</h2></header>
+        <div class="card-body" style="display:flex; gap:.5rem; flex-wrap:wrap;">
+          <button id="exportBookingsBtn" class="btn outline">Export Bookings CSV</button>
+        </div>
+        <ul id="bookingList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header tier-header"><h2>Submissions & Feedback</h2></header>
+        <ul id="submissionList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header tier-header"><h2>Mentorship Messages</h2></header>
+        <ul id="messageList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header tier-header"><h2>My RSVPs</h2></header>
+        <ul id="rsvpList" class="list"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-header tier-header"><h2>Leaderboard</h2></header>
+        <ul id="leaderboardList" class="list"></ul>
+      </section>
+      <section class="card">
+        <header class="card-header tier-header"><h2>Psychometric Test</h2></header>
+        <div class="card-body">
+          <p class="muted">Comprehensive evaluation including basic maths, reasoning, and work preferences. Used for tier assessment and mentorship matching.</p>
+          <button id="startPsychometricBtn" class="btn">Start Psychometric Test</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <header class="card-header tier-header"><h2>Submit Project</h2></header>
+      <div class="card-body grid grid-2">
+        <label>
+          <span>Project Link</span>
+          <input id="projectLink" type="url" placeholder="https://..." />
+        </label>
+        <label>
+          <span>Notes</span>
+          <input id="projectNotes" type="text" placeholder="Short description" />
+        </label>
+        <div style="grid-column:1/-1; display:flex; gap:.5rem;">
+          <button id="submitProjectBtn" class="btn primary">Submit</button>
+          <span class="muted">Your submission will be reviewed by Admin</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="student-dashboard.js"></script>
+</body>
+</html>
